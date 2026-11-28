@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b10">
+  <meta name="description" content="PoseCraft AI 是健美指定動作分析與視覺化回饋的示範 Web App。">
+  <title>PoseCraft AI｜健美動作分析</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="PoseCraft AI 首頁">
+      <span class="brand-mark" aria-hidden="true">P</span>
+      <span>POSECRAFT <b>AI</b></span>
+    </a>
+    <nav aria-label="主要導覽">
+      <a href="#analyzer">動作分析</a>
+      <a href="#method">評估方式</a>
+      <span class="status"><i></i> DEMO MODE</span>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="eyebrow"><span></span> AI-ASSISTED POSING ANALYSIS</div>
+      <h1>看見每個姿勢<br><em>還能更好的地方。</em></h1>
+      <p>以影像辨識概念分析健美指定動作，標示姿勢特點、對稱性與肌群視覺表現。先用內建示範，30 秒看懂完整流程。</p>
+      <div class="hero-actions">
+        <button class="btn primary" data-demo-trigger>分析示範影片 <span>↗</span></button>
+        <a class="btn ghost" href="#analyzer">上傳我的影片</a>
+      </div>
+      <div class="hero-proof" aria-label="產品特色">
+        <div><strong>8</strong><span>指定動作框架</span></div>
+        <div><strong>4</strong><span>核心評估面向</span></div>
+        <div><strong>LOCAL</strong><span>影片留在裝置</span></div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="orb"></div>
+        <div class="figure-shell">
+          <svg viewBox="0 0 260 430" class="hero-figure">
+            <defs><linearGradient id="bodyGlow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9f7ef"/><stop offset="1" stop-color="#5d7466"/></linearGradient></defs>
+            <circle cx="130" cy="48" r="26" fill="url(#bodyGlow)"/>
+            <path d="M105 76 Q130 88 155 76 L166 150 Q185 180 172 258 L155 350 L133 350 L130 252 L127 350 L104 350 L88 258 Q75 180 94 150Z" fill="url(#bodyGlow)"/>
+            <path d="M96 94 Q62 100 30 70 L17 85 Q55 133 91 142Z" fill="url(#bodyGlow)"/>
+            <path d="M164 94 Q198 100 230 70 L243 85 Q205 133 169 142Z" fill="url(#bodyGlow)"/>
+            <path d="M104 344 L87 412 L116 412 L130 354Z" fill="url(#bodyGlow)"/>
+            <path d="M156 344 L173 412 L144 412 L130 354Z" fill="url(#bodyGlow)"/>
+            <g stroke="#b8ff3d" stroke-width="2" fill="#b8ff3d">
+              <circle cx="130" cy="48" r="4"/><circle cx="98" cy="99" r="4"/><circle cx="162" cy="99" r="4"/>
+              <circle cx="51" cy="101" r="4"/><circle cx="209" cy="101" r="4"/><circle cx="20" cy="80" r="4"/><circle cx="240" cy="80" r="4"/>
+              <circle cx="110" cy="226" r="4"/><circle cx="150" cy="226" r="4"/><circle cx="111" cy="347" r="4"/><circle cx="149" cy="347" r="4"/>
+              <path d="M130 48L98 99L51 101L20 80M130 48L162 99L209 101L240 80M98 99L110 226L111 347M162 99L150 226L149 347" fill="none" opacity=".65"/>
+            </g>
+          </svg>
+          <span class="scan-line"></span>
+          <div class="scan-label">POSE DETECTED · 94%</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="analyzer-section" id="analyzer">
+      <div class="section-heading">
+        <div><span class="kicker">01 / ANALYZE</span><h2>動作分析室</h2></div>
+        <p>建議使用正面、全身入鏡、固定鏡位的 5–15 秒影片。這一版為產品體驗原型，分析結果不等同正式裁判判決。</p>
+      </div>
+
+      <div class="analyzer-grid">
+        <section class="video-panel">
+          <div class="panel-head"><span>影像來源</span><span id="sourceTag">等待選擇</span></div>
+          <div class="stage" id="stage">
+            <video id="userVideo" controls playsinline hidden></video>
+            <div class="demo-scene" id="demoScene" aria-label="合成健美示範影片">
+              <div class="demo-timer"><span id="demoTime">00:00</span> / 00:08</div>
+              <svg viewBox="0 0 720 560" class="demo-athlete" role="img" aria-label="正面二頭肌健美動作合成動畫">
+                <g id="athleteBody" fill="#c8d1ca">
+                  <circle cx="360" cy="90" r="36"/>
+                  <path d="M316 128 Q360 145 404 128 L430 280 Q405 342 392 450 L362 450 L360 300 L358 450 L328 450 Q315 342 290 280Z"/>
+                  <path d="M313 145 Q245 150 190 112 L172 139 Q241 207 304 214Z"/>
+                  <path d="M407 145 Q475 150 530 112 L548 139 Q479 207 416 214Z"/>
+                  <path d="M328 440 L305 535 L344 535 L360 454Z"/><path d="M392 440 L415 535 L376 535 L360 454Z"/>
+                </g>
+                <g id="skeleton" stroke="#b8ff3d" stroke-width="3" fill="#b8ff3d" opacity="0">
+                  <path d="M360 90L312 157L238 171L180 126M360 90L408 157L482 171L540 126M312 157L337 302L335 447L322 525M408 157L383 302L385 447L398 525" fill="none"/>
+                  <circle cx="360" cy="90" r="6"/><circle cx="312" cy="157" r="6"/><circle cx="408" cy="157" r="6"/><circle cx="238" cy="171" r="6"/><circle cx="482" cy="171" r="6"/><circle cx="180" cy="126" r="6"/><circle cx="540" cy="126" r="6"/><circle cx="337" cy="302" r="6"/><circle cx="383" cy="302" r="6"/>
+                </g>
+                <g class="measure-lines" opacity="0">
+                  <path d="M282 180H438"/><path d="M321 292H399"/>
+                  <text x="442" y="185">SHOULDER</text><text x="403" y="298">WAIST</text>
+                </g>
+              </svg>
+              <div class="frame-corners"><i></i><i></i><i></i><i></i></div>
+              <div class="pose-caption">FRONT DOUBLE BICEPS</div>
+              <div class="sweep"></div>
+            </div>
+            <div class="empty-state" id="emptyState">
+              <span class="upload-icon">↥</span>
+              <h3>放入一段指定動作影片</h3>
+              <p>支援 MP4、MOV、WebM；影片只在你的瀏覽器中預覽。</p>
+              <label class="btn small" for="videoInput">選擇影片</label>
+              <input id="videoInput" type="file" accept="video/mp4,video/quicktime,video/webm" hidden>
+              <button class="text-button" data-demo-trigger>或使用示範影片</button>
+            </div>
+            <div class="analysis-overlay" id="analysisOverlay" hidden>
+              <div class="loader-ring"></div>
+              <strong id="analysisStatus">建立人體關鍵點…</strong>
+              <span id="analysisProgress">12%</span>
+              <div class="progress"><i id="progressBar"></i></div>
+            </div>
+          </div>
+          <div class="stage-actions">
+            <label class="btn ghost small" for="videoInput">更換影片</label>
+            <button class="btn primary small" id="analyzeButton" disabled>開始分析 <span>↗</span></button>
+          </div>
+        </section>
+
+        <aside class="setup-panel">
+          <div class="panel-head"><span>分析設定</span><span>STEP 1/2</span></div>
+          <label class="field-label" for="poseSelect">指定動作</label>
+          <select id="poseSelect">
+            <option value="front-double">正面二頭肌｜Front Double Biceps</option>
+            <option value="front-lat">正面闊背肌｜Front Lat Spread</option>
+            <option value="side-chest">側胸｜Side Chest</option>
+            <option value="back-double">背面二頭肌｜Back Double Biceps</option>
+            <option value="back-lat">背面闊背肌｜Back Lat Spread</option>
+            <option value="side-triceps">側三頭肌｜Side Triceps</option>
+            <option value="abs-thighs">腹肌與大腿｜Abs & Thighs</option>
+            <option value="most-muscular">最具肌肉感｜Most Muscular</option>
+          </select>
+          <div class="tip-card">
+            <span>拍攝提示</span>
+            <ul><li>全身完整入鏡</li><li>鏡頭與腰部約同高</li><li>使用均勻正面光源</li><li>動作穩定維持 2 秒</li></ul>
+          </div>
+          <div class="privacy-note"><span>⌾</span><p><strong>本機隱私模式</strong><br>目前版本不會將你選擇的影片上傳或保存。</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="results-section" id="results" hidden>
+      <div class="result-hero">
+        <div><span class="kicker">02 / RESULTS</span><h2>分析完成</h2><p id="resultSource">示範影片 · 正面二頭肌</p></div>
+        <div class="score-ring" style="--score: 84"><strong id="totalScore">84</strong><span>動作完成度</span></div>
+      </div>
+      <div class="disclaimer">DEMO ESTIMATE · 以下為產品示範用的影像估計結果，不代表實際裁判評分、肌肉量或醫療測量。</div>
+      <div class="metrics-grid">
+        <article><span>對稱性</span><strong>88</strong><div class="meter"><i style="width:88%"></i></div><small>左右肩線接近水平</small></article>
+        <article><span>展示效果</span><strong>82</strong><div class="meter"><i style="width:82%"></i></div><small>手臂展示清楚，背部可再展開</small></article>
+        <article><span>穩定控制</span><strong>91</strong><div class="meter"><i style="width:91%"></i></div><small>核心與下肢控制良好</small></article>
+        <article><span>視覺比例</span><strong>79</strong><div class="meter"><i style="width:79%"></i></div><small>僅為單一視角相對估計</small></article>
+      </div>
+      <div class="feedback-grid">
+        <article class="feedback-card good"><span>做得好的地方</span><h3>肩肘展開充分</h3><p>雙肘位置穩定，手臂輪廓清楚；下肢站距能支持上半身展示。</p><div class="tags"><i>肩線穩定</i><i>核心控制</i><i>站姿平衡</i></div></article>
+        <article class="feedback-card improve"><span>下一個修正重點</span><h3>右肘再提高約 4°</h3><p>右肘略低於左側。微調後可改善肩線與雙側二頭肌的視覺對稱。</p><div class="mini-diagram"><b>L</b><i></i><i class="low"></i><b>R</b></div></article>
+        <article class="feedback-card muscle"><span>肌群視覺特點</span><h3>肩臂突出、背寬待展開</h3><p>三角肌與上臂在此角度最突出；背闊肌寬度受動作展開程度影響。</p><div class="legend"><i></i>較突出 <i></i>中等 <i></i>需更多視角</div></article>
+      </div>
+      <div class="result-actions"><button class="btn ghost" id="resetButton">分析另一段</button><button class="btn primary" id="copyButton">複製摘要</button></div>
+    </section>
+
+    <section class="method-section" id="method">
+      <div class="section-heading"><div><span class="kicker">03 / METHOD</span><h2>我們評估什麼</h2></div><p>把單一黑盒分數拆成可理解的觀察面向。真實 AI 模型仍需以專家標註影片進行訓練與效度驗證。</p></div>
+      <div class="method-grid">
+        <article><b>01</b><h3>動作完成度</h3><p>關節位置、身體朝向，以及目標動作是否完整呈現。</p></article>
+        <article><b>02</b><h3>對稱與平衡</h3><p>左右肢體、肩髖水平和重心配置的視覺差異。</p></article>
+        <article><b>03</b><h3>展示與控制</h3><p>目標肌群的展開程度、動作維持時間與身體晃動。</p></article>
+        <article><b>04</b><h3>體態視覺特點</h3><p>比例、輪廓與相對發達程度；不宣稱等同真實肌肉體積。</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#top"><span class="brand-mark">P</span><span>POSECRAFT <b>AI</b></span></a><p>健美動作分析產品概念原型 · 不作正式競賽判定</p><span>© 2026</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
