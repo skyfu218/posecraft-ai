@@ -2,7 +2,7 @@
   "hosting": {
     "site": "posecraft-ai-skyfu218",
     "public": ".",
-    "ignore": ["firebase.json", ".firebaserc", "**/.*", "**/node_modules/**", "README.md"],
+    "ignore": ["firebase.json", ".firebaserc", "**/.*", "**/node_modules/**", "README.md", "**/*debug.log", "**/*debug.*.log"],
     "headers": [
       {"source": "**/*.@(js|css)", "headers": [{"key": "Cache-Control", "value": "public,max-age=3600"}]},
       {"source": "**", "headers": [{"key": "X-Content-Type-Options", "value": "nosniff"}, {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"}]}
